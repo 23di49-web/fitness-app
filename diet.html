@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Plans - Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Diet Plans - Fitness</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Diet Plans - Fitness</title>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="css/style.css">
+        </head>
+
+        <body>
+            <!DOCTYPE html>
+            <html lang="en">
+
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Diet Plans - Fitness</title>
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap"
+                    rel="stylesheet">
+                <link rel="stylesheet" href="css/style.css">
+            </head>
+
+            <body>
+                <div class="container">
+                    <header>
+                        <a href="index.html" class="back-link">← Back</a>
+                        <h1>Diet <span class="highlight">Plans</span></h1>
+                    </header>
+
+                    <main class="diet-container">
+                        <div class="glass-panel" style="max-width: 600px; margin: 0 auto;">
+                            <h2>Generate Your Plan</h2>
+                            <form id="diet-form">
+                                <div class="form-group">
+                                    <label>Age</label>
+                                    <input type="number" id="age" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Weight (kg)</label>
+                                    <input type="number" id="weight" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Height (cm)</label>
+                                    <input type="number" id="height" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select id="gender">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Goal</label>
+                                    <select id="goal">
+                                        <option value="loss">Weight Loss</option>
+                                        <option value="gain">Weight Gain</option>
+                                        <option value="maintain">Maintain</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn primary"
+                                    style="width: 100%; margin-top: 20px;">Generate Plan</button>
+                            </form>
+                        </div>
+
+                        <div id="diet-result" class="glass-panel"
+                            style="display: none; margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                            <h2>Your Custom Plan</h2>
+                            <p id="cal-target" style="font-size: 1.2em; color: var(--primary); margin-bottom: 20px;">
+                            </p>
+                            <div id="meal-list" class="diet-body"></div>
+                        </div>
+                    </main>
+
+                    <script>
+                        document.getElementById('diet-form').addEventListener('submit', async (e) => {
+                            e.preventDefault();
+
+                            const data = {
+                                age: document.getElementById('age').value,
+                                weight: document.getElementById('weight').value,
+                                height: document.getElementById('height').value,
+                                gender: document.getElementById('gender').value,
+                                goal: document.getElementById('goal').value
+                            };
+
+                            const res = await fetch('/generate-diet', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(data)
+                            });
+
+                            const plan = await res.json();
+
+                            document.getElementById('diet-result').style.display = 'block';
+                            document.getElementById('cal-target').innerText = `Target Calories: ${plan.calories} kcal`;
+
+                            const mealList = document.getElementById('meal-list');
+                            mealList.innerHTML = '';
+                            plan.meals.forEach(meal => {
+                                mealList.innerHTML += `
+                            <div class="meal-row">
+                                <span class="meal-name">${meal.name}</span>
+                                <span class="meal-desc">${meal.desc}</span>
+                            </div>
+                        `;
+                            });
+                        });
+                    </script>
+                </div>
+            </body>
+
+            </html>
